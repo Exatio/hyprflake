@@ -85,8 +85,20 @@
     LC_TIME = "fr_FR.UTF-8";
   };
 
-  # hardware.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+
+  # GPU / OpenCL (ROCm) — AMD on both desktop and laptop.
+  # rocmSupport itself is set at the flake level (pkgs is externally instantiated).
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      rocmPackages.clr.icd
+    ];
+  };
+
   services = {
+    pulseaudio.enable = false;
     pipewire = {
       enable = true;
       audio.enable = true;
@@ -121,8 +133,8 @@
     kdePackages.systemsettings
     kdePackages.kde-cli-tools
     
-    libsForQt5.kinit
-    libsForQt5.kservice
+    krb5
+    kdePackages.kservice
     libsForQt5.qtstyleplugin-kvantum
 
     xdg-utils

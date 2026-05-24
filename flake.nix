@@ -30,7 +30,13 @@
   let
     system = "x86_64-linux";
     lib = nixpkgs.lib;
-    pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
+    pkgs = import nixpkgs {
+      inherit system;
+      config = {
+        allowUnfree = true;
+        rocmSupport = true;
+      };
+    };
     isDesktop = builtins.hasAttr "desktop" self.nixosConfigurations;
     baseModules = [
           lanzaboote.nixosModules.lanzaboote

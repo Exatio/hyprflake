@@ -29,7 +29,6 @@
       })
       */
       vesktop
-      vencord
 
       # Other
       keepassxc # password manager
@@ -43,6 +42,7 @@
       ntfs3g
       sbctl # create secure boot keys
       steam-run
+      openutau
     ];
   };
   

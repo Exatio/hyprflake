@@ -8,7 +8,7 @@
     # TODO: lutris should be fixed in upstream soon ~ openldap makes problems
     # lutris
     shipwright # zelda oot
-    _2ship2harkinian # zelda mm 
+    _2ship2harkinian # zelda mm
   ] ++ [
   ];
   

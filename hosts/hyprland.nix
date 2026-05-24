@@ -11,9 +11,7 @@
     xwayland.enable = true;
     portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
-  
 
-  security.rtkit.enable = true;
   security.pam.services.swaylock = {};
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

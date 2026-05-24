@@ -18,26 +18,30 @@
     { device = "/dev/disk/by-uuid/023B-9C3D";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
-      # options = [ "fmask=0137" "dmask=0027" ]; 
-      # maybe I should?
     };
 
-  fileSystems."/mnt/HDD4TB" = {
-    device = "/dev/sda1";
+  fileSystems."/mnt/HDD3TB" = {
+    device = "/dev/disk/by-uuid/AC20EF4A20EF1A5A";
     fsType = "ntfs3";
-    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" ];
+    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" "nofail" ];
   };
 
-  fileSystems."/mnt/SDD1TB" = {
-    device = "/dev/sdb1";
+  fileSystems."/mnt/SSD1TB" = {
+    device = "/dev/disk/by-uuid/7098E34498E30784";
     fsType = "ntfs3";
-    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" ];
+    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" "nofail" ];
+  };
+
+  fileSystems."/mnt/HDD4TB" = {
+    device = "/dev/disk/by-uuid/3AD25CE9D25CAB41";
+    fsType = "ntfs3";
+    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" "nofail" ];
   };
 
   fileSystems."/mnt/Windows" = {
-    device = "/dev/nvme0n1p3";
+    device = "/dev/disk/by-uuid/A26648116647E49F";
     fsType = "ntfs3";
-    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" ];
+    options = [ "uid=1000" "gid=100" "dmask=007" "fmask=117" "nofail" ];
   };
 
   swapDevices = [ ];
