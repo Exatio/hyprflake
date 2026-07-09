@@ -81,7 +81,20 @@
 
   programs.gamemode.enable = true;
 
-  #environment.systemPackages = with pkgs; [mangohud protonup-qt lutris bottles heroic];
+  # Ollama — local LLM runner with AMD GPU (ROCm) acceleration
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-rocm; #vulkan,rocm,cuda,cpu
+  };
+
+  environment.systemPackages = with pkgs; [
+    mangohud protonup-qt bottles
+
+    # ML / GPU compute, built with ROCm (AMD) since rocmSupport is no longer global
+    (llama-cpp.override { rocmSupport = true; })
+    # Heavy from-source build (no binary cache) — uncomment when ready:
+    # (python3.withPackages (ps: [ (ps.torch.override { rocmSupport = true; }) ]))
+  ];
   
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "23.05";
