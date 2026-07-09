@@ -37,7 +37,7 @@
     neovim
     vscodium
     ghidra
-    silver-searcher
+    silver-searcher-ng
     github-desktop
     claude-code
     claude-monitor
