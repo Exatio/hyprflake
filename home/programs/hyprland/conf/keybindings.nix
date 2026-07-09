@@ -107,12 +107,12 @@
       " , XF86AudioMicMute, exec, $volume --toggle-mic" # Mute mic
 
       ## Keyboard backlight brightness
-      " , XF86KbdBrightnessDown, exec, $kbacklight --dec" # TODO : Check my key for backlight
-      " , XF86KbdBrightnessUp, exec, $kbacklight --inc"   # Supposed to be kbBrightness++
+      " , XF86KbdBrightnessDown, exec, $brightness --dec" # TODO : Check my key for backlight
+      " , XF86KbdBrightnessUp, exec, $brightness --inc"   # Supposed to be kbBrightness++
 
       ## Screen brightness
-      " , XF86MonBrightnessUp, exec, $backlight --inc"    # Up
-      " , XF86MonBrightnessDown, exec, $backlight --dec"  # Down
+      " , XF86MonBrightnessUp, exec, $brightness --inc"    # Up
+      " , XF86MonBrightnessDown, exec, $brightness --dec"  # Down
 
       ## Disable touchpad
       " CTRL SUPER, XF86TouchpadToggle, exec, $touchpad" # Why tf do i need CTRL SUPER here ??
