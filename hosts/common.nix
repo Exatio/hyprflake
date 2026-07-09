@@ -88,7 +88,9 @@
   security.rtkit.enable = true;
 
   # GPU / OpenCL (ROCm) — AMD on both desktop and laptop.
-  # rocmSupport itself is set at the flake level (pkgs is externally instantiated).
+  # This ICD provides the OpenCL runtime and works on its own; the global
+  # rocmSupport flag has been dropped. GPU-compute apps (ollama, llama-cpp,
+  # torch) opt in per-package via `.override { rocmSupport = true; }`.
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

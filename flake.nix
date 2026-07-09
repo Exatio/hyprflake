@@ -34,7 +34,6 @@
       inherit system;
       config = {
         allowUnfree = true;
-        rocmSupport = true;
       };
     };
     mkModules = isDesktop: [
