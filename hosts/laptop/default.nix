@@ -20,10 +20,12 @@
 
   services.resolved = {
     enable = true;
-    dnssec = "true";
-    domains = [ "~." ];
-    fallbackDns = [ "1.1.1.1#one.one.one.one" "1.0.0.1#one.one.one.one" ];
-    dnsovertls = "true";
+    settings.Resolve = {
+      DNSSEC = "true";
+      Domains = [ "~." ];
+      FallbackDNS = [ "1.1.1.1#one.one.one.one" "1.0.0.1#one.one.one.one" ];
+      DNSOverTLS = "true";
+    };
   };
 /*
   services.mullvad-vpn = {
@@ -64,7 +66,7 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Network hostname
-  networking.hostName = "nixos-laptop";
+  networking.hostName = "Nixie-laptop";
 
   # Bluetooth
   hardware.bluetooth.enable = true;
