@@ -9,6 +9,8 @@
       "3, monitor:$internalM"
       "4, monitor:$internalM"
       "5, monitor:$internalM"
+      "9, monitor:$internalM"
+      "10, monitor:$internalM"
 
       "2, monitor:$externalM"
       "6, monitor:$externalM"
