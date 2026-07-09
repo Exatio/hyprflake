@@ -37,8 +37,7 @@
         rocmSupport = true;
       };
     };
-    isDesktop = builtins.hasAttr "desktop" self.nixosConfigurations;
-    baseModules = [
+    mkModules = isDesktop: [
           lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
           {
@@ -59,14 +58,14 @@
 
       laptop = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = baseModules ++ [ ./hosts/laptop ];
+        modules = mkModules false ++ [ ./hosts/laptop ];
         specialArgs = { inherit inputs; };
         pkgs = pkgs;
       };
 
       desktop = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = baseModules ++ [ ./hosts/desktop ];
+        modules = mkModules true ++ [ ./hosts/desktop ];
         specialArgs = { inherit inputs; };
         pkgs = pkgs;
       };
