@@ -88,7 +88,7 @@
 
       # Reminder to use ag when running grep
       grep() {
-        echo "⚠️ Tip: consider using 'ag' (The Silver Searcher) for faster searching."
+        echo "⚠️ Tip: consider using 'ag' (The Silver Searcher) for faster searching." >&2
         command grep "$@"
       }
     '';
