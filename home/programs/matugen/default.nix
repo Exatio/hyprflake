@@ -22,6 +22,6 @@ in
 
   home.file.".mozilla/native-messaging-hosts/pywalfox.json".text = lib.replaceStrings [ "<path>" ] [
     "${pywalfox-wrapper}/bin/pywalfox-wrapper"
-  ] (lib.readFile "${pkgs.pywalfox-native}/lib/python3.13/site-packages/pywalfox/assets/manifest.json");
+  ] (lib.readFile "${pkgs.pywalfox-native}/${pkgs.python3.sitePackages}/pywalfox/assets/manifest.json");
 
 }
