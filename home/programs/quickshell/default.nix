@@ -12,9 +12,10 @@
     -> Waybar
     -> + maybe more
   */
+  # NOTE: `ags`/`astal` is no longer in nixpkgs — add the upstream flake as an
+  # input when we actually start building a shell with it.
   home.packages = with pkgs; [
     quickshell
-    ags
   ];
 
 }
