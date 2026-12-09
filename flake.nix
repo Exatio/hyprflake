@@ -34,6 +34,9 @@
       inherit system;
       config = {
         allowUnfree = true;
+        permittedInsecurePackages = [
+          "clion-2026.2.4.1"
+        ];
       };
     };
     mkModules = isDesktop: [
@@ -58,14 +61,14 @@
       laptop = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = mkModules false ++ [ ./hosts/laptop ];
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs; isDesktop = false; };
         pkgs = pkgs;
       };
 
       desktop = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = mkModules true ++ [ ./hosts/desktop ];
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs; isDesktop = true; };
         pkgs = pkgs;
       };
 
