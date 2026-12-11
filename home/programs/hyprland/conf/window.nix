@@ -4,10 +4,7 @@ let
 in
 {
   wayland.windowManager.hyprland.extraConfig = ''
-    -- Theme colors from matugen (written at runtime to ~/.config/hypr/colors.lua).
-    -- Loaded with dofile so `hyprctl reload` always re-reads the latest palette
-    -- (require would cache it). pcall + fallback keeps a missing or broken
-    -- colors.lua from aborting the whole config load.
+    -- Matugen colors (dofile so reload picks up changes, fallback if missing)
     local cfgdir = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
     local ok, colors = pcall(dofile, cfgdir .. "/colors.lua")
     if not ok or type(colors) ~= "table" then
@@ -57,7 +54,7 @@ in
 
     hl.window_rule({ match = { class = "^$" }, float = true })
 
-    hl.window_rule({ match = { class = "^(jetbrains-.*)$", floating = true }, stay_focused = true })
+    hl.window_rule({ match = { class = "^(jetbrains-.*)$", float = true }, stay_focused = true })
 
     hl.window_rule({ match = { title = "^(Save File)$" }, float = true })
     hl.window_rule({ match = { title = "^(Save As)$" }, float = true })

@@ -1,8 +1,5 @@
 { inputs, pkgs, ... }:
 {
-  # NOTE: the home-manager NixOS module is already imported (and configured)
-  # by `mkModules` in flake.nix, so it is intentionally not re-imported here.
-
   # Nix settings
   nix = {
     settings = {
@@ -17,10 +14,6 @@
       automatic = true;
       dates = "monthly";
       randomizedDelaySec = "14m";
-      # Age-based GC (not a generation count, despite what this used to say).
-      # Kept generous at 30d so a known-good generation stays available as a
-      # rollback target well beyond a couple of weeks. The current/booted
-      # generation is always a GC root and is never collected regardless.
       options = "--delete-older-than 30d";
     };
   };

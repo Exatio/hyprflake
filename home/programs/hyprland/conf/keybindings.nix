@@ -35,8 +35,7 @@ in
     hl.bind(mainMod .. " + Q", hl.dsp.window.close())
     hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
     hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
-    -- NOTE: SUPER+J is bound twice (pre-existing in the old config): togglesplit
-    -- here and cyclenext below. Both are kept; the last one registered wins.
+    -- NOTE: SUPER+J is also bound to cyclenext below (last one wins)
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
     -- Apps
@@ -59,9 +58,6 @@ in
     hl.bind(mainMod .. " + SHIFT + tab",   hl.dsp.focus({ workspace = "m-1" }))
     hl.bind("ALT + tab",                   hl.dsp.window.cycle_next())
     hl.bind("ALT + SHIFT + tab",           hl.dsp.window.bring_to_top())
-    -- NOTE: SUPER+O (Hypr-DarkWindow shadeactivewindow/chromakey) dropped: the
-    -- plugin is disabled on 0.56.1.
-
     -- Scripts
     hl.bind(mainMod .. " + CTRL + ALT + P",   hl.dsp.exec_cmd(powerMenu))
     hl.bind(mainMod .. " + L",                hl.dsp.exec_cmd("swaylock -f"))
@@ -86,7 +82,6 @@ in
     hl.bind("XF86Sleep",             hl.dsp.exec_cmd(lock))
     hl.bind("Print",                 hl.dsp.exec_cmd(screenshot))
     hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd(media .. " --pause"))
-    hl.bind("XF86AudioPlayPause",    hl.dsp.exec_cmd(media .. " --pause"))
     hl.bind("XF86AudioNext",         hl.dsp.exec_cmd(media .. " --nxt"))
     hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd(media .. " --prv"))
 

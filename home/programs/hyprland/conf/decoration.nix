@@ -23,8 +23,7 @@
       },
     })
 
-    -- Layer rules. Layers are matched by namespace (the old config used
-    -- "match:class <ns>", which for layers is really the namespace).
+    -- Layer rules
     hl.layer_rule({ match = { namespace = "waybar" }, blur = true })
     hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
     hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true, no_anim = true })

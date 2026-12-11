@@ -13,9 +13,7 @@
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
     /* hypr stuff */
-    # Unpinned (tracks latest). The config was migrated from hyprlang to the
-    # Lua config generator (configType = "lua") while on 0.56, so 0.57+, which
-    # only reads Lua, is now safe.
+    # Unpinned (0.57+ is Lua-only)
     hyprland.url = "github:hyprwm/hyprland";
 
     hyprland-plugins.url = "github:hyprwm/hyprland-plugins";
