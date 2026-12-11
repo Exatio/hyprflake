@@ -27,9 +27,12 @@
     # explicitly so the new "lua" default doesn't silently switch us later.
     configType = "hyprlang";
     plugins = [
-      # Temporarily disabled 2026-12-09: Hypr-DarkWindow fails to build against
-      # hyprland-git 0.57.0 (pkg-config/protocol header breakage upstream).
-      # Re-enable once micha4w/Hypr-DarkWindow catches up.
+      # Disabled: now that hyprland is pinned to 0.56.1, the current
+      # Hypr-DarkWindow (5.5.0) no longer builds against it either. It targets
+      # the newer Hyprland API and needs
+      # hyprland/src/desktop/view/window/WindowPresentation.hpp, a header that
+      # only exists in 0.57.x. Re-enable once it builds against our pinned
+      # hyprland (or an older DarkWindow rev compatible with 0.56.x is pinned).
       # inputs.hypr-darkwindow.packages.${pkgs.stdenv.hostPlatform.system}.Hypr-DarkWindow
     ];
     settings = {
