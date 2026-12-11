@@ -23,9 +23,11 @@
     enable = true;
     package = null;
     portalPackage = null;
-    # Keep the legacy hyprlang config generator (stateVersion < 26.05). Set
-    # explicitly so the new "lua" default doesn't silently switch us later.
-    configType = "hyprlang";
+    # Migrated to the Lua config generator. Hyprland 0.56 reads both hyprlang
+    # and Lua, so this can be tested before the 0.57 upgrade (0.57 is Lua-only).
+    # The actual settings/binds are converted to the hl.* Lua API in the conf/*
+    # and vars-* modules (next commit completes the migration).
+    configType = "lua";
     plugins = [
       # Disabled: now that hyprland is pinned to 0.56.1, the current
       # Hypr-DarkWindow (5.5.0) no longer builds against it either. It targets
