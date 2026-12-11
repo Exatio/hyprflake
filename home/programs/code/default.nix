@@ -36,6 +36,8 @@
     vim
     neovim
     vscodium
+    antigravity-ide
+    antigravity-hub
     ghidra
     silver-searcher-ng
     github-desktop
