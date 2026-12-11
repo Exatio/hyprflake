@@ -9,8 +9,8 @@ post_hook = 'pkill -SIGUSR1 kitty'
 #post_hook = "kitty +kitten themes --reload-in=all custom"
 
 [templates.hyprland]
-input_path = '~/hyprflake/home/programs/matugen/templates/hyprland-colors.conf'
-output_path = '~/.config/hypr/colors.conf'
+input_path = '~/hyprflake/home/programs/matugen/templates/hyprland-colors.lua'
+output_path = '~/.config/hypr/colors.lua'
 post_hook = 'hyprctl reload'
 
 [templates.hyprland-darkwindow]

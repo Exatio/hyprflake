@@ -1,20 +1,14 @@
-{ inputs, ... }:
+{ ... }:
+let
+  internalM = "DP-1";
+  externalM = "HDMI-A-1";
+in
 {
-  wayland.windowManager.hyprland = {
-    enable = true;
-    settings = {
-      "$internalM" = "DP-1";
-      "$externalM" = "HDMI-A-1";
-      "$keyboardLayout" = "fr";
-      "$scripts" = "/home/exatio/hyprflake/scripts";
+  my.hypr = { inherit internalM externalM; };
 
-      monitor = [
-        ",addreserved,-6,0,0,0"
-        "$internalM, 2560x1440@165, 0x0, 1"
-        "$externalM, 2560x1440@60, -2560x0, 1"
-      ];
-
-    };
-  };
-
+  wayland.windowManager.hyprland.extraConfig = ''
+    -- Monitors (desktop)
+    hl.monitor({ output = "${internalM}", mode = "2560x1440@165", position = "0x0",    scale = 1 })
+    hl.monitor({ output = "${externalM}", mode = "2560x1440@60",  position = "-2560x0", scale = 1 })
+  '';
 }

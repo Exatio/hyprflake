@@ -1,225 +1,134 @@
 # -----------------------------------------------------
 # Key bindings
 # -----------------------------------------------------
+{ config, ... }:
+let
+  scripts = "${config.home.homeDirectory}/hyprflake/scripts";
+in
 {
 
-  wayland.windowManager.hyprland.settings = {
+  wayland.windowManager.hyprland.extraConfig = ''
+    -- Variables
+    local mainMod     = "SUPER"
+    local terminal    = "kitty"
+    local fileManager = "thunar"
+    local browser     = "firefox"
 
-    ## Variables
+    -- Scripts / commands
+    local lock        = "swaylock -fF"
+    local media       = "${scripts}/media.sh"
+    local volume      = "${scripts}/volume.sh"
+    local touchpad    = "${scripts}/touchpad.sh"
+    local lidSwitch   = "${scripts}/lid_switch.sh"
+    local clipboard   = "${scripts}/clipboard.sh"
+    local brightness  = "${scripts}/screen_brightness.sh"
+    local emptyWs     = "${scripts}/switch_monitors_to_empty.sh"
+    local appLauncher = "rofi -show drun -theme ~/.config/rofi/launcher.rasi"
+    local emojis      = [[rofi -modi emoji -show emoji -p "😸" -theme ~/.config/rofi/choose.rasi]]
+    local rWallpaper  = "${scripts}/random_wallpaper.sh"
+    local wallpaper   = "${scripts}/wallpaper.sh"
+    local screenshot  = "${scripts}/screenshot.sh"
+    local powerMenu   = "${scripts}/power_menu.sh"
+    local bar         = "${scripts}/choose_bar.sh"
 
-    "$mainMod" = "SUPER";
+    -- Main
+    hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+    hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+    hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
+    -- NOTE: SUPER+J is bound twice (pre-existing in the old config): togglesplit
+    -- here and cyclenext below. Both are kept; the last one registered wins.
+    hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
-    # Apps
-    "$fileManager" = "thunar";
-    "$terminal" = "kitty";
-    "$browser" = "firefox";
+    -- Apps
+    hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+    hl.bind(mainMod .. " + T",      hl.dsp.exec_cmd(fileManager))
+    hl.bind(mainMod .. " + P",      hl.dsp.exec_cmd(browser))
 
-    # Scripts
+    -- Window / layout management
+    hl.bind(mainMod .. " + CTRL + D",      hl.dsp.layout("removemaster"))
+    hl.bind(mainMod .. " + Escape",        hl.dsp.exec_cmd("hyprctl kill"))
+    hl.bind(mainMod .. " + I",             hl.dsp.layout("addmaster"))
+    hl.bind(mainMod .. " + J",             hl.dsp.layout("cyclenext"))
+    hl.bind(mainMod .. " + K",             hl.dsp.layout("cycleprev"))
+    hl.bind(mainMod .. " + M",             hl.dsp.exec_cmd("hyprctl dispatch splitratio 0.3"))
+    hl.bind(mainMod .. " + SHIFT + P",     hl.dsp.window.pseudo())
+    hl.bind(mainMod .. " + CTRL + Return", hl.dsp.layout("swapwithmaster"))
+    hl.bind(mainMod .. " + Space",         hl.dsp.exec_cmd("${scripts}/DELETE_ME_layout.sh"))
+    hl.bind(mainMod .. " + G",             hl.dsp.group.toggle())
+    hl.bind(mainMod .. " + tab",           hl.dsp.focus({ workspace = "m+1" }))
+    hl.bind(mainMod .. " + SHIFT + tab",   hl.dsp.focus({ workspace = "m-1" }))
+    hl.bind("ALT + tab",                   hl.dsp.window.cycle_next())
+    hl.bind("ALT + SHIFT + tab",           hl.dsp.window.bring_to_top())
+    -- NOTE: SUPER+O (Hypr-DarkWindow shadeactivewindow/chromakey) dropped: the
+    -- plugin is disabled on 0.56.1.
 
-    "$lock" =        "swaylock -fF";
-    "$media" =       "$scripts/media.sh";
-    "$volume" =      "$scripts/volume.sh";
-    "$touchpad" =    "$scripts/touchpad.sh";
-    "$lidSwitch" =   "$scripts/lid_switch.sh";
-    "$clipboard" =   "$scripts/clipboard.sh";
-    "$brightness" =  "$scripts/screen_brightness.sh";
-    "$empty" =       "$scripts/switch_monitors_to_empty.sh";
-    "$appLauncher" = "rofi -show drun -theme ~/.config/rofi/launcher.rasi";
-    "$emojis" =      "rofi -modi emoji -show emoji -p \"😸\" -theme ~/.config/rofi/choose.rasi";
-    "$rWallpaper" =  "$scripts/random_wallpaper.sh";
-    "$wallpaper" =   "$scripts/wallpaper.sh";
-    "$screenshot" =  "$scripts/screenshot.sh";
-    "$powerMenu" =   "$scripts/power_menu.sh";
-    "$bar" =         "$scripts/choose_bar.sh";
+    -- Scripts
+    hl.bind(mainMod .. " + CTRL + ALT + P",   hl.dsp.exec_cmd(powerMenu))
+    hl.bind(mainMod .. " + L",                hl.dsp.exec_cmd("swaylock -f"))
+    hl.bind(mainMod .. " + SHIFT + W",        hl.dsp.exec_cmd(rWallpaper))
+    hl.bind(mainMod .. " + CTRL + W",         hl.dsp.exec_cmd(wallpaper))
+    hl.bind(mainMod .. " + CTRL + SHIFT + W", hl.dsp.exec_cmd(emptyWs))
+    hl.bind(mainMod .. " + CTRL + X",         hl.dsp.exec_cmd(bar))
+    hl.bind(mainMod .. " + V",                hl.dsp.exec_cmd(clipboard))
+    hl.bind(mainMod .. " + semicolon",        hl.dsp.exec_cmd(emojis))
+    hl.bind(mainMod .. " + D",                hl.dsp.exec_cmd(appLauncher))
 
-    # AZERTY keyboards
-    "$1" = "ampersand";
-    "$2" = "eacute";
-    "$3" = "quotedbl";
-    "$4" = "apostrophe";
-    "$5" = "parenleft";
-    "$6" = "minus";
-    "$7" = "egrave";
-    "$8" = "underscore";
-    "$9" = "ccedilla";
-    "$0" = "agrave";
+    -- Keyboard media / brightness keys
+    hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(volume .. " --inc"))
+    hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(volume .. " --dec"))
+    hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(volume .. " --toggle"))
+    hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd(volume .. " --toggle-mic"))
+    hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd(brightness .. " --dec"))
+    hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd(brightness .. " --inc"))
+    hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(brightness .. " --inc"))
+    hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(brightness .. " --dec"))
+    hl.bind("CTRL + SUPER + XF86TouchpadToggle", hl.dsp.exec_cmd(touchpad))
+    hl.bind("XF86Sleep",             hl.dsp.exec_cmd(lock))
+    hl.bind("Print",                 hl.dsp.exec_cmd(screenshot))
+    hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd(media .. " --pause"))
+    hl.bind("XF86AudioPlayPause",    hl.dsp.exec_cmd(media .. " --pause"))
+    hl.bind("XF86AudioNext",         hl.dsp.exec_cmd(media .. " --nxt"))
+    hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd(media .. " --prv"))
 
+    -- Workspaces: AZERTY top-row keysyms -> workspaces 1..10
+    local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
+                     "minus", "egrave", "underscore", "ccedilla", "agrave" }
+    for i, key in ipairs(azerty) do
+      hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+      hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+      hl.bind(mainMod .. " + CTRL + " .. key,  hl.dsp.window.move({ workspace = i, silent = true }))
+    end
 
-    bind = [
-       # Main
-      "$mainMod, Q, killactive"
-      "$mainMod, F, fullscreen"
-      "$mainMod, W, togglefloating" # "$mainMod SHIFT, Space"
-      "$mainMod, J, layoutmsg, togglesplit"
+    -- Workspace scrolling / cycling
+    hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+    hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+    hl.bind(mainMod .. " + period",     hl.dsp.focus({ workspace = "e+1" }))
+    hl.bind(mainMod .. " + comma",      hl.dsp.focus({ workspace = "e-1" }))
 
-      # Apps
-      "$mainMod, Return, exec, $terminal"
-      "$mainMod, T, exec, $fileManager"
-      "$mainMod, P, exec, $browser"
+    -- Move focus
+    hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+    hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+    hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+    hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
-      # Hyprland (TODO remove useless things here)
-      "$mainMod CTRL, D, layoutmsg, removemaster"
-      "$mainMod, Escape, exec, hyprctl kill"
-      "$mainMod, I, layoutmsg, addmaster"
-      "$mainMod, J, layoutmsg, cyclenext"
-      "$mainMod, K, layoutmsg, cycleprev"
-      "$mainMod, M, exec, hyprctl dispatch splitratio 0.3"
-      "$mainMod SHIFT, P, pseudo," # dwindle
-      "$mainMod CTRL, Return, layoutmsg, swapwithmaster"
-      "$mainMod, Space, exec, $scripts/DELETE_ME_layout.sh"
-      "$mainMod, G, togglegroup"
-      "$mainMod, tab, workspace, m+1"
-      "$mainMod SHIFT, tab, workspace, m-1"
-      "ALT, tab, cyclenext,"          # change focus to another window
-      "ALT SHIFT, tab, bringactivetotop,"   # bring it to the top
-      "$mainMod, O, shadeactivewindow, chromakey" # chromakey control
+    -- Move window
+    hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "left" }))
+    hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.move({ direction = "right" }))
+    hl.bind(mainMod .. " + CTRL + up",    hl.dsp.window.move({ direction = "up" }))
+    hl.bind(mainMod .. " + CTRL + down",  hl.dsp.window.move({ direction = "down" }))
 
-      # Scripts
-      ## Powermenu
-      "$mainMod CTRL ALT, P, exec, $powerMenu"  # CTRL, Q
-      "$mainMod, L, exec, swaylock -f"
+    -- Resize active window (repeating)
+    hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), { repeating = true })
+    hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { repeating = true })
 
-      ## Wallpapers
-      "$mainMod SHIFT, W, exec, $rWallpaper"
-      "$mainMod CTRL, W, exec, $wallpaper"
+    -- Mouse move/resize (LMB/RMB)
+    hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+    hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-      ## Switch all monitors to empty workspaces to showcase wallpapers
-      "$mainMod CTRL SHIFT, W, exec, $empty"
-
-      ## Choose status bar
-      "$mainMod CTRL, X, exec, $bar"
-
-      ## Clipboard
-      "$mainMod, V, exec, $clipboard"
-
-      ## Emojis
-      "$mainMod, semicolon, exec, $emojis"
-
-      ## App Launcher
-      "$mainMod, D, exec, $appLauncher" # $mainMod CTRL, RETURN
-
-
-      # Keyboard actions
-      ## Audio / Microphone / Knob
-      " , XF86AudioRaiseVolume, exec, $volume --inc"    # Volume up
-      " , XF86AudioLowerVolume, exec, $volume --dec"    # Volume down
-      " , XF86AudioMute, exec, $volume --toggle"        # Mute audio
-      " , XF86AudioMicMute, exec, $volume --toggle-mic" # Mute mic
-
-      ## Keyboard backlight brightness
-      " , XF86KbdBrightnessDown, exec, $brightness --dec" # TODO : Check my key for backlight
-      " , XF86KbdBrightnessUp, exec, $brightness --inc"   # Supposed to be kbBrightness++
-
-      ## Screen brightness
-      " , XF86MonBrightnessUp, exec, $brightness --inc"    # Up
-      " , XF86MonBrightnessDown, exec, $brightness --dec"  # Down
-
-      ## Disable touchpad
-      " CTRL SUPER, XF86TouchpadToggle, exec, $touchpad" # Why tf do i need CTRL SUPER here ??
-
-      ## Sleep button
-      " , XF86Sleep, exec, $lock"
-
-      ## Screenshots
-      " , Print, exec, $screenshot" # Desktop: FN + P
-
-      ## Desktop FN + Keys
-      # " , XF86Explorer, exec, " # FN + F1
-      # " , XF86Mail, exec, "     # FN + F2
-      # " , XF86Search, exec, "   # FN + F3
-      # " , XF86HomePage, exec, " # FN + F4
-
-      # " , XF86Tools, exec, "    # FN + F5
-      " , XF86AudioPlay, exec, $media --pause"
-      " , XF86AudioPlayPause, exec, $media --pause" # FN + F6
-      " , XF86AudioNext, exec, $media --nxt" # FN + F7
-      " , XF86AudioPrev, exec, $media --prv" # FN + F8
-
-      #" , XF86Calculator, exec, $calculator" # FN + C
-      
-      
-
-
-
-      # Hyprland Workspaces, Windows focus
-      ## Switch workspaces with mainMod + [0-9]
-      "$mainMod, $1, workspace, 1"
-      "$mainMod, $2, workspace, 2"
-      "$mainMod, $3, workspace, 3"
-      "$mainMod, $4, workspace, 4"
-      "$mainMod, $5, workspace, 5"
-      "$mainMod, $6, workspace, 6"
-      "$mainMod, $7, workspace, 7"
-      "$mainMod, $8, workspace, 8"
-      "$mainMod, $9, workspace, 9"
-      "$mainMod, $0, workspace, 10"
-
-      ## Switch workspaces with mainMod + mouse wheel
-      "$mainMod, mouse_down, workspace, e+1"
-      "$mainMod, mouse_up, workspace, e-1"
-
-      ## Switch workspaces with mainMod + period/comma
-      "$mainMod, period, workspace, e+1" # TODO it probably doesnt work as expected
-      "$mainMod, comma, workspace, e-1"  # TODO it probably doesnt work as expected
-
-      ## Move active window and follow to workspace
-      "$mainMod SHIFT, $1, movetoworkspace, 1"
-      "$mainMod SHIFT, $2, movetoworkspace, 2"
-      "$mainMod SHIFT, $3, movetoworkspace, 3"
-      "$mainMod SHIFT, $4, movetoworkspace, 4"
-      "$mainMod SHIFT, $5, movetoworkspace, 5"
-      "$mainMod SHIFT, $6, movetoworkspace, 6"
-      "$mainMod SHIFT, $7, movetoworkspace, 7"
-      "$mainMod SHIFT, $8, movetoworkspace, 8"
-      "$mainMod SHIFT, $9, movetoworkspace, 9"
-      "$mainMod SHIFT, $0, movetoworkspace, 10"
-
-      ## Move active window to a workspace without following it
-      "$mainMod CTRL, $1, movetoworkspacesilent, 1"
-      "$mainMod CTRL, $2, movetoworkspacesilent, 2"
-      "$mainMod CTRL, $3, movetoworkspacesilent, 3"
-      "$mainMod CTRL, $4, movetoworkspacesilent, 4"
-      "$mainMod CTRL, $5, movetoworkspacesilent, 5"
-      "$mainMod CTRL, $6, movetoworkspacesilent, 6"
-      "$mainMod CTRL, $7, movetoworkspacesilent, 7"
-      "$mainMod CTRL, $8, movetoworkspacesilent, 8"
-      "$mainMod CTRL, $9, movetoworkspacesilent, 9"
-      "$mainMod CTRL, $0, movetoworkspacesilent, 10"
-
-      ## Move focus with mainMod + arrow keys
-      "$mainMod, left, movefocus, l"
-      "$mainMod, right, movefocus, r"
-      "$mainMod, up, movefocus, u"
-      "$mainMod, down, movefocus, d"
-
-      ## Move windows
-      "$mainMod CTRL, left, movewindow, l"
-      "$mainMod CTRL, right, movewindow, r"
-      "$mainMod CTRL, up, movewindow, u"
-      "$mainMod CTRL, down, movewindow, d"
-    ];
-
-    # Move and Resize windows using keyboard
-    binde = [
-      "$mainMod SHIFT, left , resizeactive,-100 0"
-      "$mainMod SHIFT, right, resizeactive, 100 0"
-      "$mainMod SHIFT, up   , resizeactive, 0 -100"
-      "$mainMod SHIFT, down , resizeactive, 0  100"
-    ];
-
-    # Move and Resize windows using LMB and RMB
-    bindm = [
-      "$mainMod, mouse:272, movewindow"
-      "$mainMod, mouse:273, resizewindow"
-    ];
-
-    # Triggered when lid is closing/opening
-    bindl= [
-      ",switch:Lid Switch, exec, $lidSwitch"
-    ];
-
-
-
-  };
+    -- Lid switch (fires while locked)
+    hl.bind("switch:Lid Switch", hl.dsp.exec_cmd(lidSwitch), { locked = true })
+  '';
 
 }

@@ -1,20 +1,14 @@
-{ inputs, ... }:
+{ ... }:
+let
+  internalM = "eDP-1";
+  externalM = "DP-1";
+in
 {
-  wayland.windowManager.hyprland = {
-    enable = true;
-    settings = {
-      "$internalM" = "eDP-1";
-      "$externalM" = "DP-1";
-      "$keyboardLayout" = "fr";
-      "$scripts" = "/home/exatio/hyprflake/scripts";
+  my.hypr = { inherit internalM externalM; };
 
-      monitor = [
-        ",addreserved,-6,0,0,0"
-        "$internalM, 1920x1080@60,     0x0, 1"
-        "$externalM, 1920x1080@60, -1920x0, 1"
-      ];
-
-    };
-  };
-
+  wayland.windowManager.hyprland.extraConfig = ''
+    -- Monitors (laptop)
+    hl.monitor({ output = "${internalM}", mode = "1920x1080@60", position = "0x0",    scale = 1 })
+    hl.monitor({ output = "${externalM}", mode = "1920x1080@60", position = "-1920x0", scale = 1 })
+  '';
 }

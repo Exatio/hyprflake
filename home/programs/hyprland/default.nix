@@ -1,4 +1,7 @@
-{ inputs, pkgs, lib, isDesktop, ... }:
+{ config, inputs, pkgs, lib, isDesktop, ... }:
+let
+  scripts = "${config.home.homeDirectory}/hyprflake/scripts";
+in
 {
   # Special thanks to Stephan Raabe & JaKoolit for their Hyprland configs
 
@@ -19,14 +22,34 @@
     ./vars-laptop.nix
   ]);
 
-  wayland.windowManager.hyprland = {
+  # Host-specific values shared across the conf/* modules. Set in vars-*.nix,
+  # read in window.nix (workspace rules) and keyboard.nix. Replaces the old
+  # hyprlang "$internalM"/"$externalM"/"$keyboardLayout" config variables,
+  # which the Lua config can't express the same way.
+  options.my.hypr = {
+    internalM = lib.mkOption {
+      type = lib.types.str;
+      description = "Internal/primary monitor connector name.";
+    };
+    externalM = lib.mkOption {
+      type = lib.types.str;
+      description = "External/secondary monitor connector name.";
+    };
+    keyboardLayout = lib.mkOption {
+      type = lib.types.str;
+      default = "fr";
+      description = "XKB keyboard layout passed to input.kb_layout.";
+    };
+  };
+
+  config.wayland.windowManager.hyprland = {
     enable = true;
     package = null;
     portalPackage = null;
     # Migrated to the Lua config generator. Hyprland 0.56 reads both hyprlang
     # and Lua, so this can be tested before the 0.57 upgrade (0.57 is Lua-only).
-    # The actual settings/binds are converted to the hl.* Lua API in the conf/*
-    # and vars-* modules (next commit completes the migration).
+    # Settings/binds are written with the hl.* Lua API in the conf/* and vars-*
+    # modules via extraConfig.
     configType = "lua";
     plugins = [
       # Disabled: now that hyprland is pinned to 0.56.1, the current
@@ -37,45 +60,32 @@
       # hyprland (or an older DarkWindow rev compatible with 0.56.x is pinned).
       # inputs.hypr-darkwindow.packages.${pkgs.stdenv.hostPlatform.system}.Hypr-DarkWindow
     ];
-    settings = {
 
-      # debug.disable_logs = false;
-
-      exec-once = [
-
-        # Start Mullvad, then Discord
-        "$scripts/mullvad_toggle.sh && mullvad-exclude vesktop &"
-
-        # Clipboard
-        "wl-clip-persist --clipboard regular &"
-        "wl-paste --watch cliphist store &"
-
-        # Start Waybar
-        "$scripts/status_bar.sh &"
-
-        # Wallpaper
-        "awww kill; awww-daemon --format xrgb && $scripts/random_wallpaper.sh &"
-
-        # Prevents hypridle from locking computer when not afk (audio running)
-        "sway-audio-idle-inhibit &"
-
-        # Gamma
-        "wlsunset -t 5000 -T 6500 -d 900 -S 07:00 -s 21:00 &"
-
-        # KDE Polkit
-        "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1 &"
-
-      ] ++ (if isDesktop then [
-        
-      ] else [ # Below is applied only on laptop
-        # Print notification if battery low
-        "$scripts/battery_notification.sh &"
-      ]);
-
-    };
+    # Autostart (was settings.exec-once). The home-manager module already emits
+    # its own hyprland.start hook for the systemd activation environment; this
+    # is a second, independent subscription for the user autostart commands.
+    extraConfig = ''
+      -- Autostart
+      hl.on("hyprland.start", function()
+        -- Start Mullvad, then Discord
+        hl.exec_cmd("${scripts}/mullvad_toggle.sh && mullvad-exclude vesktop &")
+        -- Clipboard
+        hl.exec_cmd("wl-clip-persist --clipboard regular &")
+        hl.exec_cmd("wl-paste --watch cliphist store &")
+        -- Start Waybar
+        hl.exec_cmd("${scripts}/status_bar.sh &")
+        -- Wallpaper
+        hl.exec_cmd("awww kill; awww-daemon --format xrgb && ${scripts}/random_wallpaper.sh &")
+        -- Prevents hypridle from locking computer when not afk (audio running)
+        hl.exec_cmd("sway-audio-idle-inhibit &")
+        -- Gamma
+        hl.exec_cmd("wlsunset -t 5000 -T 6500 -d 900 -S 07:00 -s 21:00 &")
+        -- KDE Polkit
+        hl.exec_cmd("${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1 &")
+      ${lib.optionalString (!isDesktop) ''  -- Laptop only: low-battery notification
+        hl.exec_cmd("${scripts}/battery_notification.sh &")''}
+      end)
+    '';
   };
 
 }
-
-
-
