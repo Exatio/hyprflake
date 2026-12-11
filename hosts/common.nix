@@ -15,10 +15,13 @@
     };
     gc = {
       automatic = true;
-      dates = "weekly";
+      dates = "monthly";
       randomizedDelaySec = "14m";
-      # Keep the last 5 generations
-      options = "--delete-older-than 14d";
+      # Age-based GC (not a generation count, despite what this used to say).
+      # Kept generous at 30d so a known-good generation stays available as a
+      # rollback target well beyond a couple of weeks. The current/booted
+      # generation is always a GC root and is never collected regardless.
+      options = "--delete-older-than 30d";
     };
   };
 
