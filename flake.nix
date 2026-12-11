@@ -13,14 +13,10 @@
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
     /* hypr stuff */
-    # Pinned to v0.56.1: 0.57.0 dropped hyprland.conf support and only reads
-    # Lua config, which would silently empty our hyprlang config on boot.
-    # v0.56.2 is the newest 0.56.x tag but isn't in hyprland.cachix.org and
-    # fails to build from source (find_package(glaze) breaks under cmake 4.x,
-    # falling back to a network FetchContent the Nix sandbox blocks). v0.56.1
-    # is the newest 0.56.x that is cached and builds. Stay here until we
-    # migrate to the Lua config.
-    hyprland.url = "github:hyprwm/hyprland?ref=v0.56.1";
+    # Unpinned (tracks latest). The config was migrated from hyprlang to the
+    # Lua config generator (configType = "lua") while on 0.56, so 0.57+, which
+    # only reads Lua, is now safe.
+    hyprland.url = "github:hyprwm/hyprland";
 
     hyprland-plugins.url = "github:hyprwm/hyprland-plugins";
     hyprland-plugins.inputs.hyprland.follows = "hyprland";
