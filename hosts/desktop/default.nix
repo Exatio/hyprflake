@@ -30,7 +30,8 @@
   # VPN settings > enable local content sharing for KDE Connect
   services.mullvad-vpn = {
     enable = true;
-    gui.enable = true;
+    package = pkgs.mullvad-vpn;
+      
   };
 
   # For Thunar
