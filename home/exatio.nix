@@ -50,7 +50,15 @@
   programs.home-manager.enable = true;
 
   # Enable fontconfig
-  fonts.fontconfig.enable = true;
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      monospace = [ "Iosevka Nerd Font" ];
+      sansSerif = [ "NotoSans Nerd Font" ];
+      serif = [ "NotoSerif Nerd Font" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
