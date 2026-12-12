@@ -3,6 +3,7 @@
   # Special thanks to Stephan Raabe & JaKoolit for their Hyprland configs
 
   imports = [
+    inputs.hyprland.homeManagerModules.default
     ./conf/environment.nix
     ./conf/keyboard.nix
     ./conf/window.nix
@@ -23,14 +24,8 @@
     enable = true;
     package = null;
     portalPackage = null;
-    # Keep the legacy hyprlang config generator (stateVersion < 26.05). Set
-    # explicitly so the new "lua" default doesn't silently switch us later.
-    configType = "hyprlang";
     plugins = [
-      # Temporarily disabled 2026-12-09: Hypr-DarkWindow fails to build against
-      # hyprland-git 0.57.0 (pkg-config/protocol header breakage upstream).
-      # Re-enable once micha4w/Hypr-DarkWindow catches up.
-      # inputs.hypr-darkwindow.packages.${pkgs.stdenv.hostPlatform.system}.Hypr-DarkWindow
+      inputs.hypr-darkwindow.packages.${pkgs.stdenv.hostPlatform.system}.Hypr-DarkWindow
     ];
     settings = {
 
