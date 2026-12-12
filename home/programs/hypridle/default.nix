@@ -1,10 +1,16 @@
 { pkgs, ... }:
 {
-  services.hypridle = 
+  services.hypridle =
   let
     lockCommand = "swaylock -fF";
-    dpmsCommand = "hyprctl dispatch dpms";
+    dpms = action: "hyprctl dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
     notifyCommand = "notify-send";
+    noAgents = pkgs.writeShellScript "no-agents-running" ''
+      export PATH=${pkgs.lib.makeBinPath [ pkgs.procps pkgs.gawk ]}:$PATH
+      pgrep -x 'antigravity.*' >/dev/null && exit 1
+      pgrep -a -x '\.claude-wrapped' \
+        | awk '$2 ~ /(^|\/)claude$/ && $3 !~ /^(bg-|daemon)/ { found = 1 } END { exit found }'
+    '';
   in
   {
     enable = true;
@@ -17,7 +23,7 @@
 
         on_unlock_cmd = "${notifyCommand} 'Welcome Back !' -t 3000";
 
-        after_sleep_cmd = "${dpmsCommand} on";
+        after_sleep_cmd = dpms "enable";
       };
 
       listener = [
@@ -31,12 +37,12 @@
         }
         {
           timeout = 480;
-          on-timeout = "sleep 1 && ${dpmsCommand} off";
-          on-resume = "${dpmsCommand} on";
+          on-timeout = "sleep 1 && ${noAgents} && ${dpms "disable"}";
+          on-resume = dpms "enable";
         }
         {
           timeout = 900;
-          on-timeout = "systemctl suspend";
+          on-timeout = "${noAgents} && systemctl suspend";
         }
       ];
 
