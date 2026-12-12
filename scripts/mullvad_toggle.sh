@@ -1,16 +1,7 @@
 #!/usr/bin/env bash
+# Toggle Mullvad. Waybar's custom/vpn listens for state changes itself.
 
-# Get the current Mullvad VPN status
-status=$(mullvad status | head -n 1 | awk '{print $1}')
-
-if [ "$status" == "Connected" ]; then
-    echo "Currently connected. Disconnecting..."
-    mullvad disconnect
-elif [ "$status" == "Disconnected" ]; then
-    echo "Currently disconnected. Connecting..."
-    mullvad connect
-else
-    echo "Unable to determine status: $status"
-fi
-sleep 2
-pkill -SIGRTMIN+10 waybar
+case "$(mullvad status -j | jq -r .state)" in
+    connected|connecting) mullvad disconnect ;;
+    *)                    mullvad connect ;;
+esac

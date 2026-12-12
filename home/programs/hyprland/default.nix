@@ -52,7 +52,7 @@ in
       -- Autostart
       hl.on("hyprland.start", function()
         -- Start Mullvad, then Discord
-        hl.exec_cmd("${scripts}/mullvad_toggle.sh && mullvad-exclude vesktop &")
+        hl.exec_cmd("mullvad connect; mullvad-exclude vesktop &")
         -- Clipboard
         hl.exec_cmd("wl-clip-persist --clipboard regular &")
         hl.exec_cmd("wl-paste --watch cliphist store &")

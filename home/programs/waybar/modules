@@ -153,11 +153,11 @@
 
 	"custom/vpn": {
 	  "format": "{}",
-	  "exec": "mullvad status | awk '{print $1;}'",
-	  "tooltip": "Mullvad VPN",
+	  "exec": "~/hyprflake/scripts/mullvad_status.sh",
+	  "return-type": "json",
+	  "restart-interval": 5,
 	  "on-click": "~/hyprflake/scripts/mullvad_toggle.sh",
 	  "on-click-right": "mullvad-vpn",
-	  "signal": 10,
 	  "exec-on-event": false
 	},
 
