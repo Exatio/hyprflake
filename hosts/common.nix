@@ -1,8 +1,9 @@
-{ inputs, pkgs, ... }:
+{ inputs, outputs, pkgs, ... }:
 {
-  # NOTE: the home-manager NixOS module is already imported (and configured)
-  # by `mkModules` in flake.nix, so it is intentionally not re-imported here.
-
+  imports = [
+    inputs.home-manager.nixosModules.home-manager
+  ];
+  
   # Nix settings
   nix = {
     settings = {
