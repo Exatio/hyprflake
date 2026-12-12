@@ -24,6 +24,7 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
     nerd-fonts.noto
+    nerd-fonts.droid-sans-mono
   ];
 
 }
