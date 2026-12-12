@@ -1,12 +1,8 @@
-{ pkgs, isDesktop, ... }: let
-  # Login screen resolution follows the host: desktop is 2560x1440, laptop 1920x1080.
-  screenWidth = if isDesktop then "2560" else "1920";
-  screenHeight = if isDesktop then "1440" else "1080";
-
+{ pkgs, ... }: let
   sddm-astronaut = pkgs.sddm-astronaut.override {
     themeConfig = {
-      ScreenWidth = screenWidth;
-      ScreenHeight = screenHeight;
+      ScreenWidth = "2560";
+      ScreenHeight = "1440";
       FontSize = "15";
       # AccentColor = "#746385";
       # FormPosition = "right";
@@ -19,8 +15,8 @@
 
   sddm-chili = pkgs.sddm-chili-theme.override {
     themeConfig = {
-      ScreenWidth = if isDesktop then 2560 else 1920;
-      ScreenHeight = if isDesktop then 1440 else 1080;
+      ScreenWidth = 2560;
+      ScreenHeight = 1440;
     };
   };
 in {
