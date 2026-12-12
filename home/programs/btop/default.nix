@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [ nvtop gnome-system-monitor ];
+  home.packages = with pkgs; [ nvtopPackages.amd gnome-system-monitor ];
 
   programs.btop = {
     enable = true;

@@ -43,12 +43,12 @@
     claude-monitor
   ] ++ (with pkgs.emacsPackages; [
 
-  ]) ++ [
-    pkgs.clion
-    pkgs.pycharm
-    pkgs.intellij-idea
-    pkgs.webstorm
-  ];
+  ]) ++ (with pkgs.jetbrains; [
+    clion
+    pycharm
+    idea
+    webstorm
+  ]);
 
 
 }
