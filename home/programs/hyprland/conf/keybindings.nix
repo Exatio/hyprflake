@@ -49,7 +49,7 @@ in
     hl.bind(mainMod .. " + I",             hl.dsp.layout("addmaster"))
     hl.bind(mainMod .. " + J",             hl.dsp.layout("cyclenext"))
     hl.bind(mainMod .. " + K",             hl.dsp.layout("cycleprev"))
-    hl.bind(mainMod .. " + M",             hl.dsp.exec_cmd("hyprctl dispatch splitratio 0.3"))
+    hl.bind(mainMod .. " + M",             hl.dsp.layout("splitratio 0.3"))
     hl.bind(mainMod .. " + SHIFT + P",     hl.dsp.window.pseudo())
     hl.bind(mainMod .. " + CTRL + Return", hl.dsp.layout("swapwithmaster"))
     hl.bind(mainMod .. " + Space",         hl.dsp.exec_cmd("${scripts}/DELETE_ME_layout.sh"))
