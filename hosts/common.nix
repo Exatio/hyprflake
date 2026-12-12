@@ -104,7 +104,6 @@
         enable = true;
         support32Bit = true;
       };
-      jack.enable = true;
       wireplumber = {
         enable = true;
         package = pkgs.wireplumber;
@@ -140,6 +139,7 @@
     kdePackages.qt6ct
 
     gnome-keyring
+    pipewire.jack
     
     mesa
     libGL
